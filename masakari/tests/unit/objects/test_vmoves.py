@@ -44,7 +44,7 @@ fake_vmove = {
     }
 
 
-class TestVMoveObject(test_objects._LocalTest):
+class TestVMoveObject(test_objects._BaseTestCase):
 
     @mock.patch('masakari.db.vmove_get_by_uuid')
     def test_get_by_uuid(self, mock_api_get):

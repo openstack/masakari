@@ -153,17 +153,6 @@ class _BaseTestCase(test_base.TestCase):
         compare_obj(self, obj, db_obj, subs=subs, allow_missing=allow_missing,
                     comparators=comparators)
 
-    def str_comparator(self, expected, obj_val):
-        """Compare an object field to a string in the db by performing
-        a simple coercion on the object field value.
-        """
-        self.assertEqual(expected, str(obj_val))
-
-
-class _LocalTest(_BaseTestCase):
-    def setUp(self):
-        super(_LocalTest, self).setUp()
-
 
 class _TestObject(object):
     def test_object_attrs_in_init(self):
@@ -570,7 +559,7 @@ class _TestObject(object):
         self.assertRaises(AttributeError, delattr, obj, 'bar')
 
 
-class TestObject(_LocalTest, _TestObject):
+class TestObject(_BaseTestCase, _TestObject):
     def test_set_defaults(self):
         obj = MyObj()
         obj.obj_set_defaults('foo')
