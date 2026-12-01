@@ -13,7 +13,7 @@ Lists, shows details for vmoves.
 List VMoves
 ============
 
-.. rest_method:: GET /notification/{notification_id}/vmoves
+.. rest_method:: GET /notifications/{notification_id}/vmoves
 
 Lists IDs, notification_id, instance_id, source_host, dest_host,
 start_time, end_time, status and type for all VM moves.
