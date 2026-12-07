@@ -76,7 +76,7 @@ fake_object_notification = _fake_object_notification()
 fake_db_notification = _fake_db_notification()
 
 
-class TestNotificationObject(test_objects._LocalTest):
+class TestNotificationObject(test_objects._BaseTestCase):
 
     def _test_query(self, db_method, obj_method, *args, **kwargs):
         with mock.patch.object(db, db_method) as mock_db:

@@ -43,7 +43,7 @@ fake_segment = {
     }
 
 
-class TestFailoverSegmentObject(test_objects._LocalTest):
+class TestFailoverSegmentObject(test_objects._BaseTestCase):
 
     @mock.patch('masakari.db.failover_segment_get_by_name')
     def test_get_by_name(self, mock_api_get):

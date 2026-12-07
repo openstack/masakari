@@ -66,7 +66,7 @@ def _fake_host(**kwargs):
 fake_host = _fake_host()
 
 
-class TestHostObject(test_objects._LocalTest):
+class TestHostObject(test_objects._BaseTestCase):
 
     def _compare_segment_and_host_data(self, obj):
 
