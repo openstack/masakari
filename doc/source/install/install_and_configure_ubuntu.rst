@@ -31,12 +31,12 @@ databases, service credentials, and API endpoints.
 
      .. code-block:: console
 
-        mysql> GRANT ALL PRIVILEGES ON masakari.* TO 'username'@'localhost' \
+        mysql> GRANT ALL PRIVILEGES ON masakari.* TO 'masakari'@'localhost' \
           IDENTIFIED BY 'MASAKARI_DBPASS';
-        mysql> GRANT ALL PRIVILEGES ON masakari.* TO 'username'@'%' \
+        mysql> GRANT ALL PRIVILEGES ON masakari.* TO 'masakari'@'%' \
           IDENTIFIED BY 'MASAKARI_DBPASS';
 
-     Replace ``MASAKARI_DBPASS`` with a suitable password.
+     Use the same ``MASAKARI_DBPASS`` in both connection URLs below.
 
    * Exit the database access client.
 
@@ -195,7 +195,7 @@ Install and configure Masakari
          masakari_api_workers = 2
 
          [database]
-         connection = mysql+pymysql://root:admin@<CONTROLLER_IP>/masakari?charset=utf8
+         connection = mysql+pymysql://masakari:MASAKARI_DBPASS@<CONTROLLER_IP>/masakari?charset=utf8
 
          [keystone_authtoken]
          memcached_servers = localhost:11211
@@ -209,7 +209,7 @@ Install and configure Masakari
          auth_type = password
 
          [taskflow]
-         connection = mysql+pymysql://root:admin@<CONTROLLER_IP>/masakari?charset=utf8
+         connection = mysql+pymysql://masakari:MASAKARI_DBPASS@<CONTROLLER_IP>/masakari?charset=utf8
 
       .. note::
 
