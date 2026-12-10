@@ -206,8 +206,10 @@ def get_pagination_params(request):
     return params
 
 
-def get_limit_and_marker(request, max_limit=CONF.osapi_max_limit):
+def get_limit_and_marker(request, max_limit=None):
     """get limited parameter from request."""
+    if max_limit is None:
+        max_limit = CONF.osapi_max_limit
     params = get_pagination_params(request)
     limit = params.get('limit', max_limit)
     limit = min(max_limit, limit)
