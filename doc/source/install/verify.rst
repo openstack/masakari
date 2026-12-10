@@ -9,49 +9,21 @@ Verify Masakari installation.
 
       $ . admin-openrc
 
-#. List API endpoints in the Identity service to verify connectivity with the
-   Identity service:
-
-   .. note::
-
-      Below endpoints list may differ depending on the installation of
-      OpenStack components.
+#. List the endpoints registered for Masakari in the Identity service.
+   Check that the public, internal, and admin URLs match the endpoints
+   created during installation:
 
    .. code-block:: console
 
-      $ openstack endpoint list
-
-      +-------------+----------------+--------------------------------------------------------+
-      | Name        | Type           | Endpoints                                              |
-      +-------------+----------------+--------------------------------------------------------+
-      | nova        | compute        | RegionOne                                              |
-      |             |                |   public: http://controller/compute/v2.1               |
-      |             |                |                                                        |
-      | cinder      | block-storage  | RegionOne                                              |
-      |             |                |   public: http://controller/volume/v3                  |
-      |             |                |                                                        |
-      | glance      | image          | RegionOne                                              |
-      |             |                |   public: http://controller/image                      |
-      |             |                |                                                        |
-      | masakari    | instance-ha    | RegionOne                                              |
-      |             |                | internal: http://controller/instance-ha/v1/<tenant_id> |
-      |             |                | RegionOne                                              |
-      |             |                |  admin: http://controller/instance-ha/v1/<tenant_id>   |
-      |             |                | RegionOne                                              |
-      |             |                |  public: http://controller/instance-ha/v1/<tenant_id>  |
-      |             |                |                                                        |
-      | keystone    | identity       | RegionOne                                              |
-      |             |                |   public: http://controller/identity                   |
-      |             |                | RegionOne                                              |
-      |             |                |   admin: http://controller/identity                    |
-      |             |                |                                                        |
-      | placement   | placement      | RegionOne                                              |
-      |             |                |   public: http://controller/placement                  |
-      |             |                |                                                        |
-      | neutron     | network        | RegionOne                                              |
-      |             |                |   public: http://controller/networking                 |
-      |             |                |                                                        |
-      +-------------+----------------+--------------------------------------------------------+
+      $ openstack endpoint list --service masakari --region RegionOne \
+          -c Interface -c URL
+      +-----------+------------------------------------------------+
+      | Interface | URL                                            |
+      +-----------+------------------------------------------------+
+      | public    | http://controller/instance-ha/v1/$(tenant_id)s |
+      | internal  | http://controller/instance-ha/v1/$(tenant_id)s |
+      | admin     | http://controller/instance-ha/v1/$(tenant_id)s |
+      +-----------+------------------------------------------------+
 
 #. Run ``segment list`` command to verify masakari-api is running properly.
    This will return empty segment list as you haven't yet configured
