@@ -15,6 +15,7 @@
 
 from http import HTTPStatus
 
+from oslo_utils import strutils
 from webob import exc
 
 from masakari.api.openstack import common
@@ -24,6 +25,7 @@ from masakari.api.openstack import wsgi
 from masakari.api import validation
 from masakari import exception
 from masakari.ha import api as segment_api
+from masakari.i18n import _
 from masakari.policies import segments as segment_policies
 
 
@@ -47,9 +49,17 @@ class SegmentsController(wsgi.Controller):
             sort_keys, sort_dirs = common.get_sort_params(req.params)
 
             filters = {}
-            for field in ['recovery_method', 'service_type', 'enabled']:
+            for field in ['recovery_method', 'service_type']:
                 if field in req.params:
                     filters[field] = req.params[field]
+
+            if 'enabled' in req.params:
+                try:
+                    filters['enabled'] = strutils.bool_from_string(
+                        req.params['enabled'], strict=True)
+                except ValueError as ex:
+                    msg = _("Invalid value for enabled: %s") % ex
+                    raise exc.HTTPBadRequest(explanation=msg)
 
             segments = self.api.get_all(context, filters=filters,
                                         sort_keys=sort_keys,

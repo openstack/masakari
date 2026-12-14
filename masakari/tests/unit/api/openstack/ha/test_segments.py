@@ -85,6 +85,16 @@ class FailoverSegmentTestCase(base.TestCase):
         result = result['segments']
         self.assertEqual(FAILOVER_SEGMENT_LIST, result)
 
+    @ddt.data(('true', True), ('false', False), ('1', True), ('0', False))
+    @ddt.unpack
+    @mock.patch('masakari.ha.api.FailoverSegmentAPI.get_all')
+    def test_index_enabled_filter(self, value, expected, mock_get_all):
+        req = fakes.HTTPRequest.blank('/v1/segments?enabled=' + value,
+                                      use_admin_context=True, version='1.2')
+        self.controller.index(req)
+        filters = mock_get_all.call_args.kwargs['filters']
+        self.assertIs(expected, filters['enabled'])
+
     @mock.patch('masakari.ha.api.FailoverSegmentAPI.get_all')
     def test_index_marker_not_found(self, mock_get_all):
         fake_request = fakes.HTTPRequest.blank('/v1/segments?marker=12345',
@@ -94,6 +104,8 @@ class FailoverSegmentTestCase(base.TestCase):
                           fake_request)
 
     @ddt.data(
+        'enabled=invalid',
+
         # limit negative
         'limit=-1',
 
