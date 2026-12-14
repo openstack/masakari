@@ -39,7 +39,7 @@ vmoves request.
 
 **Preconditions**
 
-The notification must exist.
+The notification must exist and have type ``COMPUTE_HOST``.
 
 Response Codes
 --------------
@@ -54,10 +54,6 @@ Response Codes
    - 401
    - 403
    - 404
-
-..
-
-  BadRequest (400) is returned if the notification type is not `COMPUTE_NODE`.
 
 Request
 -------
@@ -109,7 +105,7 @@ Shows details for a vmove.
 
 **Preconditions**
 
-The notification must exist.
+The notification must exist and have type ``COMPUTE_HOST``.
 The vmove must exist.
 
 Response Codes
@@ -121,6 +117,7 @@ Response Codes
 
 .. rest_status_code:: error status.yaml
 
+   - 400
    - 401
    - 403
    - 404
