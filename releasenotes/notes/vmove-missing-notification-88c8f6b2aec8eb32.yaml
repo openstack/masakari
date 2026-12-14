@@ -1,0 +1,6 @@
+---
+fixes:
+  - |
+    Requesting details for a VMove now returns HTTP 404 instead of HTTP 500
+    when the parent notification does not exist. See
+    `bug 2192676 <https://bugs.launchpad.net/masakari/+bug/2192676>`__.
