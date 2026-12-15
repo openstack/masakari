@@ -1,0 +1,8 @@
+---
+fixes:
+  - |
+    Listing failover segments with ``enabled=true`` or ``enabled=false``
+    now returns the segments that match the filter. Previously, the list
+    could be empty even when matching segments existed. An unrecognized
+    value for ``enabled`` now returns HTTP 400 (Bad Request).
+    See `bug 2192675 <https://bugs.launchpad.net/masakari/+bug/2192675>`__.
