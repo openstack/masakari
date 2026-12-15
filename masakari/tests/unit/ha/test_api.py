@@ -1054,6 +1054,16 @@ class VMoveAPITestCase(base.NoDBTestCase):
 
     @mock.patch.object(vmove_obj.VMoveList, 'get_all')
     @mock.patch.object(notification_obj.Notification, 'get_by_uuid')
+    def test_get_all_without_args(self, mock_get, mock_get_all):
+        mock_get.return_value = self.notification
+        notification = self.notification.notification_uuid
+        self.vmove_api.get_all(self.context, notification)
+        mock_get_all.assert_called_once_with(
+            self.context, {'notification_uuid': notification},
+            None, None, None, None)
+
+    @mock.patch.object(vmove_obj.VMoveList, 'get_all')
+    @mock.patch.object(notification_obj.Notification, 'get_by_uuid')
     def test_get_all_with_invalid_notification(self, mock_get, mock_get_all):
         vm_type_notification = fakes_data.create_fake_notification(
             id=1,

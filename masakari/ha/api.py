@@ -426,7 +426,7 @@ class VMoveAPI(object):
                 sort_keys=None, sort_dirs=None, limit=None, marker=None):
         """Get all vmoves by filters"""
         self._is_valid_notification(context, notification_uuid)
-        filters['notification_uuid'] = notification_uuid
+        filters = dict(filters or {}, notification_uuid=notification_uuid)
 
         vmoves = objects.VMoveList.get_all(
             context, filters, sort_keys, sort_dirs, limit, marker)
