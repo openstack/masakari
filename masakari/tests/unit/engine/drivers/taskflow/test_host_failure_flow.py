@@ -562,18 +562,21 @@ class HostFailureTestCase(base.TestCase):
             mock.call('Evacuation process completed!', 1.0)
         ])
 
-    @ddt.data('rescued', 'paused', 'shelved', 'suspended',
-              'error', 'resized', 'active', 'resized', 'stopped')
+    @ddt.data(('rescued', None, 'stopped'), ('paused', None, 'stopped'),
+              ('shelved', None, 'stopped'), ('suspended', None, 'stopped'),
+              ('error', None, 'error'), ('resized', 4, 'stopped'),
+              ('active', None, 'active'), ('resized', 1, 'active'),
+              ('stopped', None, 'stopped'))
+    @ddt.unpack
     @mock.patch('masakari.compute.nova.novaclient')
     @mock.patch('masakari.engine.drivers.taskflow.base.MasakariTask.'
                 'update_details')
     def test_host_failure_flow_all_instances(
-            self, vm_state, _mock_notify, _mock_novaclient, mock_unlock,
-            mock_lock, mock_enable_disable):
+            self, vm_state, power_state, expected_vm_state, _mock_notify,
+            _mock_novaclient, mock_unlock, mock_lock, mock_enable_disable):
         _mock_novaclient.return_value = self.fake_client
 
         # create ha_enabled test data
-        power_state = 4 if vm_state == 'resized' else None
         self.fake_client.servers.create(
             id=uuids.server_1, host=self.instance_host,
             vm_state=vm_state,
@@ -591,6 +594,11 @@ class HostFailureTestCase(base.TestCase):
         self._evacuate_instances(mock_enable_disable)
 
         sorted_uuids = sorted([uuids.server_1, uuids.server_2])
+        for server_id in sorted_uuids:
+            server = self.novaclient.get_server(self.ctxt, server_id)
+            self.assertEqual(expected_vm_state,
+                             getattr(server, 'OS-EXT-STS:vm_state'))
+
         # verify progress details
         _mock_notify.assert_has_calls([
             mock.call(f"Start evacuation of instances from failed host "
