@@ -161,6 +161,14 @@ class VMoveTestCase(base.TestCase):
                                 _make_vmove_obj(vmove))
 
     @mock.patch.object(ha_api.VMoveAPI, 'get_vmove')
+    def test_show_missing_notification(self, mock_get_vmove):
+        notification = uuidsentinel.fake_notification1
+        mock_get_vmove.side_effect = exception.NotificationNotFound(
+            id=notification)
+        self.assertRaises(exc.HTTPNotFound, self.controller.show, self.req,
+                          notification, uuidsentinel.fake_vmove_1)
+
+    @mock.patch.object(ha_api.VMoveAPI, 'get_vmove')
     def test_show_with_non_existing_id(self, mock_get_vmove):
         mock_get_vmove.side_effect = exception.VMoveNotFound(id="2")
         self.assertRaises(exc.HTTPNotFound,

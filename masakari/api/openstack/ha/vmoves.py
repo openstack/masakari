@@ -78,7 +78,7 @@ class VMovesController(wsgi.Controller):
             vmove = self.api.get_vmove(context, notification_id, id)
         except exception.NotificationWithoutVMoves as e:
             raise exc.HTTPBadRequest(explanation=e.format_message())
-        except exception.VMoveNotFound as e:
+        except (exception.NotificationNotFound, exception.VMoveNotFound) as e:
             raise exc.HTTPNotFound(explanation=e.format_message())
 
         return {'vmove': vmove}
