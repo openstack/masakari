@@ -156,7 +156,7 @@ Install and configure Masakari
 
    .. code-block:: console
 
-      # git clone https://opendev.org/openstack/masakari.git
+      # git clone https://opendev.org/openstack/masakari.git /opt/stack/masakari
 
 #. Prepare the masakari configuration files:
 
@@ -230,7 +230,7 @@ Install and configure Masakari
 
    .. code-block:: console
 
-      # cd masakari
+      # cd /opt/stack/masakari
       # sudo python -m pip install -r requirements.txt
       # sudo python setup.py install
 
