@@ -170,12 +170,18 @@ Install and configure Masakari
 
          # tox -egenconfig
 
-   #. Download from:
+      Alternatively, download
+      :download:`masakari.conf.sample </_static/masakari.conf.sample>`
 
-      # :download:`masakari.conf.sample </_static/masakari.conf.sample>`
+   #. Install the sample configuration. If you downloaded the sample,
+      substitute the path to that file in the copy command:
 
-   #. Rename ``masakari.conf.sample`` file to ``masakari.conf``,
-      and edit sections as shown below:
+      .. code-block:: console
+
+         # mkdir -p /etc/masakari
+         # cp etc/masakari/masakari.conf.sample /etc/masakari/masakari.conf
+
+   #. Edit ``/etc/masakari/masakari.conf`` as shown below:
 
       .. code-block:: ini
 
@@ -217,14 +223,6 @@ Install and configure Masakari
 
          Replace ``MASAKARI_PASS`` with the password you chose for the
          ``masakari`` user in the Identity service.
-
-   #. Create ``masakari`` directory in /etc/:
-
-      Copy ``masakari.conf`` file to ``/etc/masakari/``
-
-      .. code-block:: console
-
-         # cp -p etc/masakari/masakari.conf.sample /etc/masakari/masakari.conf
 
 #. To install masakari run setup.py from masakari:
 
