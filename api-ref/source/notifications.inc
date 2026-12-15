@@ -31,7 +31,7 @@ in the response body. The possible notification `status` values are:
 - ``failed``. The notification is not processed successfully after failed once.
 - ``ignored``. The notification is ignored by masakari engine.
 
-You can also filter on the basis of `source_host_uuid`, `generated_since` and
+You can also filter on the basis of `source_host_uuid`, `generated-since` and
 `type` when you complete a list notifications request.
 
 Response Codes
@@ -53,7 +53,7 @@ Request
 
 .. rest_parameters:: parameters.yaml
 
-  - generated_since: generated_since_query_notifications
+  - generated-since: generated_since_query_notifications
   - limit: limit
   - marker: marker
   - sort_dir: sort_dir
