@@ -1,0 +1,7 @@
+---
+fixes:
+  - |
+    Paginated list requests now respect the ``osapi_max_limit`` option in
+    the ``[DEFAULT]`` section. Previously, the API always used the default
+    page size limit, even when a different limit was configured.
+    See `bug 2192674 <https://bugs.launchpad.net/masakari/+bug/2192674>`__.

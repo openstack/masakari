@@ -251,6 +251,14 @@ class PaginationParamsTest(base.NoDBTestCase):
         req = webob.Request.blank('/')
         self.assertEqual(common.get_pagination_params(req), {})
 
+    def test_configured_max_limit(self):
+        self.flags(osapi_max_limit=5)
+        for path, expected in [('/', 5), ('/?limit=10', 5), ('/?limit=2', 2)]:
+            with self.subTest(path=path):
+                req = webob.Request.blank(path)
+                self.assertEqual((expected, None),
+                                 common.get_limit_and_marker(req))
+
     def test_valid_marker(self):
         # Test valid marker param.
         req = webob.Request.blank('/?marker=263abb28-1de6-412f-b00'
