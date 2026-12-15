@@ -48,7 +48,7 @@ databases, service credentials, and API endpoints.
 
 #. Create the Masakari service credentials:
 
-   * Create the ``masakari`` user with password as ``masakari``:
+   * Create the ``masakari`` user:
 
      .. code-block:: console
 
