@@ -194,6 +194,12 @@ control_attributes:
   in: body
   required: true
   type: string
+control_attributes_update:
+  description: |
+    Attributes to control host.
+  in: body
+  required: false
+  type: string
 created:
   description: |
     The date and time when the resource was created. The date and time
@@ -249,11 +255,23 @@ host_name:
   in: body
   required: true
   type: string
+host_name_update:
+  description: |
+    The host name.
+  in: body
+  required: false
+  type: string
 host_type:
   description: |
     Type of host.
   in: body
   required: true
+  type: string
+host_type_update:
+  description: |
+    Type of host.
+  in: body
+  required: false
   type: string
 host_uuid:
   description: |

@@ -227,10 +227,14 @@ Update Host
 
 Updates the editable attributes of an existing host.
 
+The ``host`` object should contain at least one key.
+
 **Preconditions**
 
 - The segment must exist.
 - The host must exist.
+- If a new host name is supplied, it must match a compute service host
+  name registered in Nova.
 - User can not update host if that host or any host from
   the failover segment has any usage in the notification
   table i.e. any host from the failover segment has
@@ -268,8 +272,10 @@ Request
 
   - segment_id: segment_id_path
   - host_id: host_id_path
-  - type: host_type
-  - name: segment_name
+  - host: host
+  - type: host_type_update
+  - name: host_name_update
+  - control_attributes: control_attributes_update
   - on_maintenance: on_maintenance
   - reserved: reserved
 
