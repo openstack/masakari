@@ -72,7 +72,6 @@ Response
   - created_at: created
   - updated_at: updated
   - status: notification_status
-  - uuid: notification_uuid
   - source_host_uuid: source_host_uuid
   - generated_time: generated_time
   - type: notification_type
@@ -150,7 +149,7 @@ Response
   - generated_time: generated_time
   - payload: notification_payload
   - source_host_uuid: source_host_uuid
-  - uuid: notification_uuid
+  - notification_uuid: notification_uuid
   - deleted: deleted
   - created_at: created
   - status: notification_status
@@ -214,7 +213,7 @@ Response
   - generated_time: generated_time
   - payload: notification_payload
   - source_host_uuid: source_host_uuid
-  - uuid: notification_uuid
+  - notification_uuid: notification_uuid
   - deleted: deleted
   - created_at: created
   - status: notification_status
