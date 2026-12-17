@@ -281,10 +281,10 @@ notification:
   type: object
 notification_host_name:
   description: |
-    A name of host for which notification is created.
+    The name of the host for which the notification is created.
   in: body
   required: true
-  type: object
+  type: string
 notification_id:
   description: |
     ID of notification.
@@ -293,12 +293,11 @@ notification_id:
   type: string
 notification_payload:
   description: |
-    Payload for notification.
-
-    .. note:: This is a JSON string.
+    An object containing event details for the notification type. Each value
+    is a string.
   in: body
   required: true
-  type: string
+  type: object
 notification_status:
   description: |
     The notification status.

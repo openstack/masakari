@@ -122,7 +122,7 @@ Request
   - type: notification_type
   - generated_time: generated_time
   - payload: notification_payload
-  - host_name: notification_host_name
+  - hostname: notification_host_name
 
 **Example create Process failure notification**
 
