@@ -145,14 +145,14 @@ Response
 .. rest_parameters:: parameters.yaml
 
   - segment: segment
-  - created: created
+  - created_at: created
   - description: segment_description
   - id: segment_id
   - name: segment_name
   - recovery_method: segment_recovery_method
   - service_type: segment_service_type
   - enabled: segment_enabled
-  - updated: updated
+  - updated_at: updated
   - uuid: segment_uuid
 
 **Example Create Segment**
@@ -198,14 +198,14 @@ Response
 .. rest_parameters:: parameters.yaml
 
   - segment: segment
-  - created: created
+  - created_at: created
   - description: segment_description
   - id: segment_id
   - name: segment_name
   - recovery_method: segment_recovery_method
   - service_type: segment_service_type
   - enabled: segment_enabled
-  - updated: updated
+  - updated_at: updated
   - uuid: segment_uuid
 
 **Example Show Segment Details**
@@ -274,14 +274,14 @@ Response
 .. rest_parameters:: parameters.yaml
 
   - segment: segment
-  - created: created
+  - created_at: created
   - description: segment_description
   - id: segment_id
   - name: segment_name
   - recovery_method: segment_recovery_method
   - service_type: segment_service_type
   - enabled: segment_enabled
-  - updated: updated
+  - updated_at: updated
   - uuid: segment_uuid
 
 **Example Update Segment name**
