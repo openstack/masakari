@@ -16,7 +16,8 @@ KVM-based Virtual Machines(VM) from a failure events described below:
   methods (use nova evacuate API).
 
   * ``auto`` -
-    evacuate all the VMs with no destination node for nova scheduler.
+    evacuate all the VMs without specifying a destination host. The Nova
+    scheduler may select a host outside the failed host's failover segment.
   * ``reserved_host`` -
     evacuate all the VMs with reserved hosts as the destination nodes for
     nova scheduler.
