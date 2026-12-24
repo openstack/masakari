@@ -188,18 +188,15 @@ type_query_vmove:
   required: false
   type: string
 # variables in body
-control_attributes:
+control_attributes: &control_attributes
   description: |
     Attributes to control host.
   in: body
   required: true
   type: string
-control_attributes_update:
-  description: |
-    Attributes to control host.
-  in: body
+control_attributes_optional:
+  <<: *control_attributes
   required: false
-  type: string
 created:
   description: |
     The date and time when the resource was created. The date and time
@@ -249,30 +246,24 @@ host_id:
   in: body
   required: true
   type: string
-host_name:
+host_name: &host_name
   description: |
     The host name.
   in: body
   required: true
   type: string
-host_name_update:
-  description: |
-    The host name.
-  in: body
+host_name_optional:
+  <<: *host_name
   required: false
-  type: string
-host_type:
+host_type: &host_type
   description: |
     Type of host.
   in: body
   required: true
   type: string
-host_type_update:
-  description: |
-    Type of host.
-  in: body
+host_type_optional:
+  <<: *host_type
   required: false
-  type: string
 host_uuid:
   description: |
     The UUID of the host.
@@ -340,13 +331,15 @@ notifications:
   in: body
   required: true
   type: array
-on_maintenance:
+on_maintenance: &on_maintenance
   description: |
-    A boolean indicates whether this host is on maintenance or not, if it is
-    not on maintenance mode, ``false`` will appear.
+    A boolean indicates whether this host is on maintenance or not.
   in: body
-  required: false
+  required: true
   type: boolean
+on_maintenance_optional:
+  <<: *on_maintenance
+  required: false
 recovery_workflow_details:
   description: |
     Recovery workflow details of the notification. This is a list of dictionary.
@@ -355,13 +348,15 @@ recovery_workflow_details:
   in: body
   required: true
   type: array
-reserved:
+reserved: &reserved
   description: |
-    A boolean indicates whether this host is reserved or not, if it is
-    not reserved, ``false`` will appear.
+    A boolean indicates whether this host is reserved or not.
   in: body
-  required: false
+  required: true
   type: boolean
+reserved_optional:
+  <<: *reserved
+  required: false
 segment:
   description: |
     A ``segment`` object.

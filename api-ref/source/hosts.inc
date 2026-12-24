@@ -129,8 +129,8 @@ Request
   - type: host_type
   - name: host_name
   - control_attributes: control_attributes
-  - reserved: reserved
-  - on_maintenance: on_maintenance
+  - reserved: reserved_optional
+  - on_maintenance: on_maintenance_optional
 
 **Example Create Host**
 
@@ -273,11 +273,11 @@ Request
   - segment_id: segment_id_path
   - host_id: host_id_path
   - host: host
-  - type: host_type_update
-  - name: host_name_update
-  - control_attributes: control_attributes_update
-  - on_maintenance: on_maintenance
-  - reserved: reserved
+  - type: host_type_optional
+  - name: host_name_optional
+  - control_attributes: control_attributes_optional
+  - on_maintenance: on_maintenance_optional
+  - reserved: reserved_optional
 
 **Example Update host reserved flag**
 
