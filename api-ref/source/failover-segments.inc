@@ -79,7 +79,15 @@ Response
 .. rest_parameters:: parameters.yaml
 
   - segments: segments
+  - created_at: created
+  - deleted: deleted
+  - description: segment_description
+  - id: segment_id
   - name: segment_name
+  - recovery_method: segment_recovery_method
+  - service_type: segment_service_type
+  - enabled: segment_enabled
+  - updated_at: updated
   - uuid: segment_uuid
 
 **Example List Segments**
@@ -146,6 +154,7 @@ Response
 
   - segment: segment
   - created_at: created
+  - deleted: deleted
   - description: segment_description
   - id: segment_id
   - name: segment_name
@@ -199,6 +208,7 @@ Response
 
   - segment: segment
   - created_at: created
+  - deleted: deleted
   - description: segment_description
   - id: segment_id
   - name: segment_name
@@ -275,6 +285,7 @@ Response
 
   - segment: segment
   - created_at: created
+  - deleted: deleted
   - description: segment_description
   - id: segment_id
   - name: segment_name
