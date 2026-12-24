@@ -238,6 +238,8 @@ Updates the editable attributes of an existing segment.
   the notification table i.e. any host from the failover segment has
   notification status as new/error/running.
 
+The ``segment`` object should contain at least one key.
+
 Response Codes
 --------------
 
@@ -267,11 +269,11 @@ Request
 .. rest_parameters:: parameters.yaml
 
   - segment_id: segment_id_path
-  - description: segment_description
-  - name: segment_name
-  - recovery_method: segment_recovery_method
-  - service_type: segment_service_type
-  - enabled: segment_enabled
+  - description: segment_description_optional
+  - name: segment_name_optional
+  - recovery_method: segment_recovery_method_optional
+  - service_type: segment_service_type_optional
+  - enabled: segment_enabled_optional
 
 **Example Update segment name**
 

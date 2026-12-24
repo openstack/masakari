@@ -363,45 +363,60 @@ segment:
   in: body
   required: true
   type: object
-segment_description:
+segment_description: &segment_description
   type: string
   in: body
-  required: false
+  required: true
   description: |
     A free form description of the segment. Limited to 255 characters
     in length.
-segment_enabled:
+segment_description_optional:
+  <<: *segment_description
+  required: false
+segment_enabled: &segment_enabled
   type: boolean
   in: body
   required: false
   description: |
     Boolean whether this segment is enabled or not.
+segment_enabled_optional:
+  <<: *segment_enabled
+  required: false
 segment_id:
   description: |
     The Id of the segment.
   in: body
   required: true
   type: string
-segment_name:
+segment_name: &segment_name
   description: |
     The segment name.
   in: body
   required: true
   type: string
-segment_recovery_method:
+segment_name_optional:
+  <<: *segment_name
+  required: false
+segment_recovery_method: &segment_recovery_method
   type: string
   in: body
   required: true
   description: |
     Type of recovery if any host in this segment goes down. User can mention
     either 'auto', 'reserved_host', 'auto_priority' or 'rh_priority'.
-segment_service_type:
+segment_recovery_method_optional:
+  <<: *segment_recovery_method
+  required: false
+segment_service_type: &segment_service_type
   type: string
   in: body
   required: true
   description: |
     The name of service which will be deployed in this segment. As of now
     user can mention 'COMPUTE' as service_type.
+segment_service_type_optional:
+  <<: *segment_service_type
+  required: false
 segment_uuid:
   description: |
     The UUID of the segment.
