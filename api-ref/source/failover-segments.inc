@@ -81,13 +81,14 @@ Response
   - segments: segments
   - created_at: created
   - deleted: deleted
+  - deleted_at: deleted_at
   - description: segment_description
+  - enabled: segment_enabled
   - id: segment_id
   - name: segment_name
   - recovery_method: segment_recovery_method
   - service_type: segment_service_type
-  - enabled: segment_enabled
-  - updated_at: updated
+  - updated_at: updated_at
   - uuid: segment_uuid
 
 **Example List Segments**
@@ -155,13 +156,14 @@ Response
   - segment: segment
   - created_at: created
   - deleted: deleted
+  - deleted_at: deleted_at
   - description: segment_description
+  - enabled: segment_enabled
   - id: segment_id
   - name: segment_name
   - recovery_method: segment_recovery_method
   - service_type: segment_service_type
-  - enabled: segment_enabled
-  - updated_at: updated
+  - updated_at: updated_at
   - uuid: segment_uuid
 
 **Example Create Segment**
@@ -209,13 +211,14 @@ Response
   - segment: segment
   - created_at: created
   - deleted: deleted
+  - deleted_at: deleted_at
   - description: segment_description
+  - enabled: segment_enabled
   - id: segment_id
   - name: segment_name
   - recovery_method: segment_recovery_method
   - service_type: segment_service_type
-  - enabled: segment_enabled
-  - updated_at: updated
+  - updated_at: updated_at
   - uuid: segment_uuid
 
 **Example Show Segment Details**
@@ -288,13 +291,14 @@ Response
   - segment: segment
   - created_at: created
   - deleted: deleted
+  - deleted_at: deleted_at
   - description: segment_description
   - id: segment_id
   - name: segment_name
   - recovery_method: segment_recovery_method
   - service_type: segment_service_type
   - enabled: segment_enabled
-  - updated_at: updated
+  - updated_at: updated_at
   - uuid: segment_uuid
 
 **Example Update Segment name**

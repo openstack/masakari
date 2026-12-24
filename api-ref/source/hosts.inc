@@ -66,8 +66,9 @@ Response
   - on_maintenance: on_maintenance
   - reserved: reserved
   - created_at: created
+  - deleted_at: deleted_at
   - control_attributes: control_attributes
-  - updated_at: updated
+  - updated_at: updated_at
   - failover_segment: segment
   - type: host_type
   - id: host_id
@@ -150,8 +151,9 @@ Response
   - on_maintenance: on_maintenance
   - reserved: reserved
   - created_at: created
+  - deleted_at: deleted_at
   - control_attributes: control_attributes
-  - updated_at: updated
+  - updated_at: updated_at
   - failover_segment: segment
   - type: host_type
   - id: host_id
@@ -208,8 +210,9 @@ Response
   - on_maintenance: on_maintenance
   - reserved: reserved
   - created_at: created
+  - deleted_at: deleted_at
   - control_attributes: control_attributes
-  - updated_at: updated
+  - updated_at: updated_at
   - failover_segment: segment
   - type: host_type
   - id: host_id
@@ -297,8 +300,9 @@ Response
   - on_maintenance: on_maintenance
   - reserved: reserved
   - created_at: created
+  - deleted_at: deleted_at
   - control_attributes: control_attributes
-  - updated_at: updated
+  - updated_at: updated_at
   - failover_segment: segment
   - type: host_type
   - id: host_id

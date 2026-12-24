@@ -219,6 +219,21 @@ deleted:
   in: body
   required: true
   type: boolean
+deleted_at:
+  description: |
+    The date and time when the resource was deleted. The date and time
+    stamp format is `ISO 8601 <https://en.wikipedia.org/wiki/ISO_8601>`_
+
+    ::
+
+      CCYY-MM-DDThh:mm:ss±hh:mm
+
+    For example, ``2017-04-21T09:49:58-05:00``. The ``±hh:mm``
+    value, if included, is the time zone as an offset from UTC.  In
+    the previous example, the offset value is ``-05:00``.
+  in: body
+  required: true
+  type: string
 generated_time:
   description: |
     The date and time when the notification was created. The date and time
@@ -435,7 +450,7 @@ source_host_uuid:
   in: body
   required: true
   type: string
-updated:
+updated_at:
   description: |
     The date and time when the resource was updated. The date and time
     stamp format is `ISO 8601 <https://en.wikipedia.org/wiki/ISO_8601>`_

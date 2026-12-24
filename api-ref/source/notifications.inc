@@ -70,7 +70,8 @@ Response
   - notification_uuid: notification_uuid
   - deleted: deleted
   - created_at: created
-  - updated_at: updated
+  - deleted_at: deleted_at
+  - updated_at: updated_at
   - status: notification_status
   - source_host_uuid: source_host_uuid
   - generated_time: generated_time
@@ -152,8 +153,9 @@ Response
   - notification_uuid: notification_uuid
   - deleted: deleted
   - created_at: created
+  - deleted_at: deleted_at
   - status: notification_status
-  - updated_at: updated
+  - updated_at: updated_at
   - id: notification_id
 
 **Example create Process failure notification**
@@ -216,8 +218,9 @@ Response
   - notification_uuid: notification_uuid
   - deleted: deleted
   - created_at: created
+  - deleted_at: deleted_at
   - status: notification_status
-  - updated_at: updated
+  - updated_at: updated_at
   - recovery_workflow_details: recovery_workflow_details
   - id: notification_id
 

@@ -75,7 +75,8 @@ Response
 
   - vmoves: vmoves
   - created_at: created
-  - updated_at: updated
+  - deleted_at: deleted_at
+  - updated_at: updated_at
   - deleted: deleted
   - id: vmove_id
   - uuid: vmove_uuid
@@ -137,7 +138,8 @@ Response
 
   - vmove: vmove
   - created_at: created
-  - updated_at: updated
+  - deleted_at: deleted_at
+  - updated_at: updated_at
   - deleted: deleted
   - id: vmove_id
   - uuid: vmove_uuid
